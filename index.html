@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Mini Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       SETUP SCREEN
+  ══════════════════════════════ -->
+  <div class="screen" id="setup-screen">
+    <div class="card setup-card">
+      <div class="logo">📋</div>
+      <h1>Todo Mini Game</h1>
+      <p class="subtitle">Pick your difficulty and complete 5 rounds of tasks!</p>
+
+      <label class="field-label">Select Difficulty</label>
+      <div class="diff-grid">
+        <button class="diff-btn active" data-diff="easy" onclick="selectDiff(this)">
+          <span class="diff-icon">🌱</span>
+          <span class="diff-name">Easy</span>
+          <span class="diff-desc">5 lives · 10 pts each</span>
+        </button>
+        <button class="diff-btn" data-diff="medium" onclick="selectDiff(this)">
+          <span class="diff-icon">🔥</span>
+          <span class="diff-name">Medium</span>
+          <span class="diff-desc">4 lives · 15 pts each</span>
+        </button>
+        <button class="diff-btn" data-diff="hard" onclick="selectDiff(this)">
+          <span class="diff-icon">💀</span>
+          <span class="diff-name">Hard</span>
+          <span class="diff-desc">3 lives · 20 pts each</span>
+        </button>
+      </div>
+
+      <button class="btn-primary" onclick="startGame()">Start Game →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       GAME SCREEN
+  ══════════════════════════════ -->
+  <div class="screen hidden" id="game-screen">
+    <div class="card game-card">
+
+      <!-- Top bar -->
+      <div class="top-bar">
+        <div class="round-badge">Round <span id="round-num">1</span> / 5</div>
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-val" id="score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Lives</span>
+            <span class="hud-val" id="lives">5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Question -->
+      <p class="choose-label">Choose a task to complete this round:</p>
+
+      <!-- Task choices (3 options per round) -->
+      <div class="choices" id="choices"></div>
+
+      <!-- Skip -->
+      <button class="btn-skip" onclick="skipRound()">⚡ Skip this round (−1 life)</button>
+
+      <!-- History -->
+      <div class="history-wrap hidden" id="history-wrap">
+        <p class="history-title">History</p>
+        <div id="history-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       RESULT SCREEN
+  ══════════════════════════════ -->
+  <div class="screen hidden" id="result-screen">
+    <div class="card result-card">
+      <div class="result-icon" id="result-icon">🎉</div>
+      <h2 id="result-title">You Win!</h2>
+      <p id="result-sub"></p>
+      <div class="result-stats">
+        <div class="r-stat"><span class="r-label">Final Score</span><span class="r-val" id="final-score">0</span></div>
+        <div class="r-stat"><span class="r-label">Rounds Done</span><span class="r-val" id="final-rounds">0</span></div>
+        <div class="r-stat"><span class="r-label">Lives Left</span><span class="r-val" id="final-lives">0</span></div>
+      </div>
+      <button class="btn-primary" onclick="resetGame()">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
